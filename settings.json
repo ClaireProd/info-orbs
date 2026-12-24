@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/firmware/**)",
+      "Edit(/platformio.ini)"
+    ]
+  }
+}
