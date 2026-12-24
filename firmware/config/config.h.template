@@ -16,37 +16,11 @@
 
 // CLOCK CONFIGURATION
 #define FORMAT_24_HOUR false            // Toggle 24 hour clock vs 12 hour clock, change between true/false
-#define SHOW_AM_PM_INDICATOR false      // AM/PM on the clock if using 12 hour
-#define SHOW_SECOND_TICKS true          // Ticking indicator on the centre clock
-#define CLOCK_COLOR 0xfc80              // Orange for clock
-#define CLOCK_SHADOW_COLOR 0x20a1       // Clock shadow color (Light brown)
-#define CLOCK_SHADOWING true            // Use clock shadow (set to false to disable)
-#define USE_CLOCK_NIXIE true            // Set to true to enable Nixie style clock
-#define USE_CLOCK_CUSTOM false          // Set to true to enable custom clock (see images/ClockWidget/custom/README.md)
-#define DEFAULT_CLOCK ClockType::NORMAL // Set the default clock face: ClockType::NORMAL, ClockType::NIXIE or ClockType::CUSTOM
-//#define CLOCK_FONT DSEG7              // Define clock font (defaults to DSEG7, you can also try DSEG14 or FINAL_FRONTIER)
 
 // WEATHER CONFIGURATION
 #define WEATHER_LOCATION "Victoria, BC" // City/state for the weather, look it up on https://www.visualcrossing.com/weather-data
 #define WEATHER_SCREEN_MODE Dark        // Can be either Light or Dark
 #define WEATHER_UNITS_METRIC            // Comment this line out (or delete it) if you want imperial units for the weather
-
-// STOCK TICKER CONFIGURATION
-#define STOCK_TICKER_LIST "BTC/USD,USD/CAD,XEQT,SPY,APC&country=Germany" // Choose 5 securities to track. You can track forex, crypto (symbol/USD) or stocks from any exchange (if one ticker is part of multiple exchanges you can add on "&country=Canada" to narrow down to your ticker)
-
-// PARQET.COM PORTFOLIO CONFIGURATION
-//#define PARQET_PORTFOLIO_ID "" // set the id of your parqet.com portfolio. Make sure the portfolio is set to public!
-
-// WEB DATA CONFIGURATION
-//#define WEB_DATA_WIDGET_URL "" // Use this to make your own widgets using an API/Webdata source
-//#define WEB_DATA_STOCK_WIDGET_URL "http://<insert host here>/stocks.php?stocks=SPY,VT,GOOG,TSLA,GME" // Use this as an alternative to the stock ticker widget
-
-// MQTT CONFIGURATION
-//#define MQTT_WIDGET_HOST "192.168.3.40" // MQTT broker host
-//#define MQTT_WIDGET_PORT 1883 // MQTT broker port
-//#define MQTT_SETUP_TOPIC "info-orbs/setup/orbs" // Setup topic
-//#define MQTT_WIDGET_USER "mqttuser" // Leave empty if authentication is not required
-//#define MQTT_WIDGET_PASS "mqttuser" // Leave empty if authentication is not required
 
 // WIFI CONFIGURATION
 // Normally WiFi should be configured using a smartphone or computer to connect to the Info-Orbs

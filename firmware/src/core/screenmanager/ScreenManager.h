@@ -67,17 +67,6 @@ public:
     void drawCircle(int32_t x, int32_t y, int32_t r, uint32_t color);
     void fillCircle(int32_t x, int32_t y, int32_t r, uint32_t color);
 
-    // Legacy text function (not using TTF)
-    int16_t getLegacyFontHeight();
-    void setLegacyTextColor(uint16_t color);
-    void setLegacyTextColor(uint16_t fgcolor, uint16_t bgcolor, bool bgfill = false);
-    void setLegacyTextDatum(uint8_t datum);
-    void setLegacyTextSize(uint8_t size);
-    void setLegacyTextFont(uint8_t font);
-    void drawLegacyString(const String &string, int32_t x, int32_t y);
-    void drawLegacyString(const String &string, int32_t x, int32_t y, uint8_t font);
-    int16_t drawLegacyChar(uint16_t uniCode, int32_t x, int32_t y, uint8_t font);
-
 private:
     uint8_t m_screen_cs[5] = {SCREEN_1_CS, SCREEN_2_CS, SCREEN_3_CS, SCREEN_4_CS, SCREEN_5_CS};
     TFT_eSPI &m_tft;

@@ -91,60 +91,53 @@ Change your time zone for the clock(s), you just replace the placeholder "Americ
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/acde21c8-ddf4-4fcf-9372-6f769720ef27/ascreenshot.jpeg?tl_px=972,227&br_px=2692,1188&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,276)
 
 
-18\. Set your 5 stocks to be displayed on the stock widget, entering all 5 in a single line as stated in the example, separated by commas.\
-- To pull a stock from an international market you may add `&country=Germany` (or which ever country you prefer) to identify your local exchange
-- If you're displaying forex or crypto, ensure to include `/USD` (or your given currency) as this will be needed to display the price.
-
-![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/f69f1552-5b05-42f9-9a27-6b7c88c7dd18/ascreenshot.jpeg?tl_px=982,407&br_px=2702,1368&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,277)
-
-
-19\. Now we're ready to flash the orbs with our firmware, first hold the "boot" button on your esp32
+18\. Now we're ready to flash the orbs with our firmware, first hold the "boot" button on your esp32
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/e66a8727-20e2-4b65-a920-7de97c24956b/screenshot.jpeg?tl_px=0,0&br_px=4032,3024&force_format=jpeg&q=100&width=1120.0)
 
 
-20\. While holding the button, click the arrow symbol at the bottom of your VSC window
+19\. While holding the button, click the arrow symbol at the bottom of your VSC window
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/40600eb9-ddf9-4ae4-8171-1abbaa9e9b5c/ascreenshot.jpeg?tl_px=382,950&br_px=2102,1912&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,470)
 
 
-21\. The code will take 15 seconds  -  1 minute to compile, keep holding down the boot button until you see "Writing at..." appear in the terminal window, at which point you can release the button
+20\. The code will take 15 seconds  -  1 minute to compile, keep holding down the boot button until you see "Writing at..." appear in the terminal window, at which point you can release the button
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/43c7b583-e022-4b04-88a7-501790097d88/ascreenshot.jpeg?tl_px=640,950&br_px=2360,1912&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,425)
 
 
-22\. Once flashed, you should see this welcome screen, we now just need to configure our wifi credentials. \
+21\. Once flashed, you should see this welcome screen, we now just need to configure our wifi credentials. \
 Take note of the wifi network name your orbs are broadcasting, it will be Info-Orbs_xx
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/f2d09d27-cfe8-4f86-8a30-182aa537772e/screenshot.jpeg?tl_px=0,0&br_px=1232,792&force_format=jpeg&q=100&width=1120.0)
 
 
-23\. Connect to that wifi network using a computer or phone.
+22\. Connect to that wifi network using a computer or phone.
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/c6491aa6-ef28-4e32-98c8-05f45e88c010/user_cropped_screenshot.jpeg?tl_px=1220,39&br_px=2940,1000&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=725,277)
 
 
-24\. You should see this window pop up when you connect to the wifi network (may take a few seconds)
+23\. You should see this window pop up when you connect to the wifi network (may take a few seconds)
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/7330b573-1c03-4daa-9a60-c70f692d4983/File.jpeg?tl_px=575,126&br_px=2295,1087&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,276)
 
 
-25\. Should you be connected to the network and the window not pop up for some reason, you can navigate to the IP address listed on your orbs in a chrome browser as another means to access this window.
+24\. Should you be connected to the network and the window not pop up for some reason, you can navigate to the IP address listed on your orbs in a chrome browser as another means to access this window.
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/ba998969-f6ba-4d33-ae77-e8e98e61ffeb/screenshot.jpeg?tl_px=0,0&br_px=1232,792&force_format=jpeg&q=100&width=1120.0)
 
 
-26\. Click "Configure WiFi"
+25\. Click "Configure WiFi"
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/0d43914b-016f-457c-a5f0-d2d50d3c87e3/File.jpeg?tl_px=575,126&br_px=2295,1087&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,276)
 
 
-27\. Enter your wifi credentials (a list of networks will also appear above to help aid in this), then click save.
+26\. Enter your wifi credentials (a list of networks will also appear above to help aid in this), then click save.
 
 ![](https://ajeuwbhvhr.cloudimg.io/colony-recorder.s3.amazonaws.com/files/2024-12-08/95cc245e-948b-4521-8d36-4eb5fa0e8c72/user_cropped_screenshot.jpeg?tl_px=575,126&br_px=2295,1087&force_format=jpeg&q=100&width=1120.0&wat=1&wat_opacity=0.7&wat_gravity=northwest&wat_url=https://colony-recorder.s3.us-west-1.amazonaws.com/images/watermarks/FB923C_standard.png&wat_pad=524,276)
 
 
-28\. Your orbs are now connected to wifi and you are done!\
+27\. Your orbs are now connected to wifi and you are done!\
 \
 If you enter your credentials wrong, or if you ever want to change wifi networks, simply hold the far right button on your orbs while powering them on and it will reset the credentials, allowing you to access the wifi portal again (:
 

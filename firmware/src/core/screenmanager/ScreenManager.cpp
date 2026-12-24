@@ -53,18 +53,6 @@ void ScreenManager::setFont(TTF_Font font) {
     case ROBOTO_REGULAR:
         error = m_render.loadFont(robotoRegular_start, robotoRegular_end - robotoRegular_start);
         break;
-
-    case FINAL_FRONTIER:
-        error = m_render.loadFont(finalFrontier_start, finalFrontier_end - finalFrontier_start);
-        break;
-
-    case DSEG7:
-        error = m_render.loadFont(dseg7_start, dseg7_end - dseg7_start);
-        break;
-
-    case DSEG14:
-        error = m_render.loadFont(dseg14_start, dseg14_end - dseg14_start);
-        break;
     }
     if (error == 0) {
         m_curFont = font;
@@ -267,40 +255,4 @@ unsigned int ScreenManager::getScaledFontSize(unsigned int fontSize) {
 // get the dimmed color (using current brightness)
 uint16_t ScreenManager::dim(uint16_t color) {
     return Utils::rgb565dim(color, m_brightness);
-}
-
-int16_t ScreenManager::getLegacyFontHeight() {
-    return m_tft.fontHeight();
-}
-
-void ScreenManager::setLegacyTextColor(uint16_t color) {
-    m_tft.setTextColor(dim(color));
-}
-
-void ScreenManager::setLegacyTextColor(uint16_t fgcolor, uint16_t bgcolor, bool bgfill) {
-    m_tft.setTextColor(dim(fgcolor), dim(bgcolor), bgfill);
-}
-
-void ScreenManager::setLegacyTextDatum(uint8_t datum) {
-    m_tft.setTextDatum(datum);
-}
-
-void ScreenManager::setLegacyTextSize(uint8_t size) {
-    m_tft.setTextSize(size);
-}
-
-void ScreenManager::setLegacyTextFont(uint8_t font) {
-    m_tft.setTextFont(font);
-}
-
-void ScreenManager::drawLegacyString(const String &string, int32_t x, int32_t y) {
-    m_tft.drawString(string, x, y);
-}
-
-void ScreenManager::drawLegacyString(const String &string, int32_t x, int32_t y, uint8_t font) {
-    m_tft.drawString(string, x, y, font);
-}
-
-int16_t ScreenManager::drawLegacyChar(uint16_t uniCode, int32_t x, int32_t y, uint8_t font) {
-    return m_tft.drawChar(uniCode, x, y, font);
 }

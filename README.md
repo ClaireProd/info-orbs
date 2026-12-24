@@ -8,8 +8,6 @@ Info Orbs is an open source display widget built on top of the ESP32 platform. T
 Quick Links: [Get A Dev Kit Here](https://brett.tech/collections/electronics-projects/products/info-orbs-full-dev-kit) | [Discord](https://link.brett.tech/discord) | [Youtube Assembly/Flashing Video](https://link.brett.tech/orbsYT)
 <p>
     <img src="references/weather.png" alt="Weather Widget" style="width:30%;">
-    <img src="references/time.png" alt="Clock Widget" style="width: 30%;">
-    <img src="references/stocks.png" alt="Stock Widget" style="width: 30%;">
 </p>
 
 ## First, a few housekeeping items for anyone interested in helping with this project, or building one for themselves
@@ -100,48 +98,12 @@ Once you're done this, you can flash the firmware to your orbs by holding the "b
   ```
 
 **Widgets & Widget Settings**
-1. **Clock** (Enabled By Default) - this will show the time on the orbs with multiple means of customization. The default settings for the clock will switch between the default and "nixie" style clock upon a short press of the middle button. It will switch between 12/24 hours by a medium press(~0.5 seconds) of the same middle button. The clock has many other configureable elements that can be found in config.h as shown below, feel free to mess around with them to make it your own (:
-   ```c
-   // CLOCK CONFIGURATION
-   # define FORMAT_24_HOUR false            // Toggle 24 hour clock vs 12 hour    clock, change between true/false
-   # define SHOW_AM_PM_INDICATOR false      // AM/PM on the clock if using 12   hour
-   # define SHOW_SECOND_TICKS true          // Ticking indicator on the centre   clock
-   # define CLOCK_COLOR 0xfc80              // Orange for clock
-   # define CLOCK_SHADOW_COLOR 0x20a1       // Clock shadow color (Light brown)
-   # define CLOCK_SHADOWING true            // Use clock shadow (set to false   to   disable)
-   # define USE_CLOCK_NIXIE true            // Set to true to enable Nixie   style   clock
-   # define USE_CLOCK_CUSTOM false          // Set to true to enable custom   clock  (see images/ClockWidget/custom/README.md)
-   //#define CLOCK_NIXIE_COLOR 0x001f        // Override Nixie color
-   # define DEFAULT_CLOCK ClockType::NORMAL // Set the default clock face:       ClockType::NORMAL, ClockType::NIXIE or ClockType::CUSTOM
-   //#define CLOCK_FONT DSEG7              // Define clock font (defaults to   DSEG7,    you can also try DSEG14 or FINAL_FRONTIER)
-   ```
-
-2. **Weather** (Enabled By Default) - This will show the weather as defined by your weather location. Short pressing the middle button will toggle between the forecast displaying high/low temps, you can also adjust things like your unit preference and whether you want the "theme" to be dark or light (check out both, they're quite different)
+1. **Weather** (Enabled By Default) - This will show the weather as defined by your weather location. Short pressing the middle button will toggle between the forecast displaying high/low temps, you can also adjust things like your unit preference and whether you want the "theme" to be dark or light (check out both, they're quite different)
    ```c
    #define WEATHER_LOCATION "Victoria, BC" // City/state for the weather, look it    up on https://www.visualcrossing.com/weather-data
    # define WEATHER_SCREEN_MODE Dark        // Can be either Light or Dark
    # define WEATHER_UNITS_METRIC            // Comment this line out (or delete it)    if you want imperial units for the weather
    ```
-
-3. **Stocks** (Enabled By Default) - This will show 5 pre-defined stocks, their prices, names, daily change, and 52 weeks highs/lows. Pressing the middle button will refresh the prices, they will otherwise update automatically every 15 minutes
-There are multiple markets/exchanges supported including crypto and forex, the data for this widget is supplied by twelve-data, info on what data you can pull can be found here: <https://twelvedata.com/exchanges?level=grow>.
-Simply adjust the 5 stocks in the config file to change the ones you'd like to track, separated by commas.
-- To pull a stock from an international market you may add `&country=Germany` (or which ever country you prefer) to identify your local exchange
-- If you're displaying forex or crypto, ensure to include `/USD` (or your given currency) as this will be needed to display the price.
-`#define STOCK_TICKER_LIST "BTC/USD,USD/CAD,XEQT,SPY,APC&country=Germany" // Choose 5 securities to track. You can track forex, crypto (symbol/USD) or stocks from any exchange (if one ticker is part of multiple exchanges you can add on "&country=Canada" to narrow down to your ticker)
-`
-
-4. **parqet.com** (Disabled By Default) - A popular financial portfolio tracker in Germany, this widget will give you a beautiful real-time display of your data. To enable, remove the `//` in front of the config line, and enter your portfolio ID in-between the `""`
-`//#define PARQET_PORTFOLIO_ID "" // set the id of your parqet.com portfolio. Make sure the portfolio is set to public!
-`
-
-5. **Dynamic Web Data** (Disabled By Default) [advanced users only]- This widget will allow you to make your own custom widget defined by a JSON payload. Further documentation to come.
-   ```c
-   //#define WEB_DATA_WIDGET_URL "" // Use this to make your own widgets using an    API/Webdata source
-   ```
-
-
-
 
 And thats it, goodluck & happy orbin (:
 

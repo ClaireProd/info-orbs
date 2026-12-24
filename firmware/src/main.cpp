@@ -3,23 +3,11 @@
 #include "ScreenManager.h"
 #include "Utils.h"
 #include "WidgetSet.h"
-#include "clockwidget/ClockWidget.h"
 #include "config_helper.h"
 #include "icons.h"
 #include "weatherwidget/WeatherWidget.h"
-#include "webdatawidget/WebDataWidget.h"
 #include "wifiwidget/WifiWidget.h"
 #include <Arduino.h>
-
-#ifdef STOCK_TICKER_LIST
-    #include "stockwidget/StockWidget.h"
-#endif
-#ifdef PARQET_PORTFOLIO_ID
-    #include "parqetwidget/ParqetWidget.h"
-#endif
-#ifdef MQTT_WIDGET_HOST
-    #include "mqttwidget/MQTTWidget.h"
-#endif
 
 TFT_eSPI tft = TFT_eSPI();
 
@@ -36,13 +24,7 @@ Button buttonRight(BUTTON_RIGHT);
 
 GlobalTime *globalTime; // Initialize the global time
 
-String connectingString{""};
-
 WifiWidget *wifiWidget{nullptr};
-
-int connectionTimer{0};
-const int connectionTimeout{10000};
-bool isConnected{true};
 
 ScreenManager *sm;
 WidgetSet *widgetSet;
@@ -90,7 +72,7 @@ void setup() {
     sm->setFontColor(TFT_WHITE);
 
     sm->selectScreen(0);
-    sm->drawCentreString("Welcome", ScreenCenterX, ScreenCenterY, 29);
+    sm->drawCentreString("Bonjour " + String(NAME), ScreenCenterX, ScreenCenterY, 29);
 
     sm->selectScreen(1);
     sm->drawCentreString("Info Orbs", ScreenCenterX, ScreenCenterY - 50, 22);
@@ -121,23 +103,7 @@ void setup() {
 
     globalTime = GlobalTime::getInstance();
 
-    widgetSet->add(new ClockWidget(*sm));
-#ifdef PARQET_PORTFOLIO_ID
-    widgetSet->add(new ParqetWidget(*sm));
-#endif
-#ifdef STOCK_TICKER_LIST
-    widgetSet->add(new StockWidget(*sm));
-#endif
     widgetSet->add(new WeatherWidget(*sm));
-#ifdef WEB_DATA_WIDGET_URL
-    widgetSet->add(new WebDataWidget(*sm, WEB_DATA_WIDGET_URL));
-#endif
-#ifdef WEB_DATA_STOCK_WIDGET_URL
-    widgetSet->add(new WebDataWidget(*sm, WEB_DATA_STOCK_WIDGET_URL));
-#endif
-#ifdef MQTT_WIDGET_HOST
-    widgetSet->add(new MQTTWidget(*sm, MQTT_WIDGET_HOST, MQTT_WIDGET_PORT));
-#endif
 
     m_widgetCycleDelayPrev = millis();
 }
