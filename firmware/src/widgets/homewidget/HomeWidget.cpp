@@ -10,11 +10,8 @@ const int apiScreen = 2;
 const int wifiScreen = 3;
 const int networkScreen = 4;
 
-const uint16_t softGrey = 0xADB8; // #AAB6C2
-const uint16_t trackGrey = 0x2187; // #26323D
-
 const unsigned long wifiTimeout = 20000;
-const unsigned long apiRefreshDelay = 300000; // Queue-Times refreshes its data every 5 minutes
+const unsigned long apiRefreshDelay = 300000;
 const unsigned long apiRetryDelay = 30000;
 const unsigned long timeSyncDelay = 60000;
 const unsigned long timeRetryDelay = 5000;
@@ -30,12 +27,9 @@ HomeWidget::HomeWidget(ScreenManager &manager) : Widget(manager) {}
 
 HomeWidget::~HomeWidget() {}
 
-// Called again each time the widget is shown, so it must not start the Wi-Fi
 void HomeWidget::setup() {
     configureColors();
 }
-
-// ---------- State: Wi-Fi first, then Queue-Times, then the time ----------
 
 void HomeWidget::update(bool force) {
     const bool connected = WiFi.status() == WL_CONNECTED;
@@ -364,7 +358,7 @@ void HomeWidget::drawRing(uint32_t color) {
 
 void HomeWidget::drawSpinner() {
     const int head = (m_spinnerAngle + spinnerLength) % 360;
-    drawRing(trackGrey);
+    drawRing(ORB_DARK_GRAY);
     m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, m_spinnerAngle, head, ORB_BLUE, m_backgroundColor);
 }
 
@@ -382,7 +376,7 @@ void HomeWidget::animateSpinners() {
         if (isSpinning(i)) {
             m_manager.selectScreen(i);
             m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, head, head + spinnerStep, ORB_BLUE, m_backgroundColor);
-            m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, tail, tail + spinnerStep, trackGrey, m_backgroundColor);
+            m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, tail, tail + spinnerStep, ORB_DARK_GRAY, m_backgroundColor);
         }
     }
 }
@@ -408,7 +402,7 @@ void HomeWidget::configureColors() {
 #endif
     m_foregroundColor = m_screenMode == Light ? TFT_BLACK : TFT_WHITE;
     m_backgroundColor = m_screenMode == Light ? TFT_WHITE : TFT_BLACK;
-    m_foregroundSoftColor = softGrey;
+    m_foregroundSoftColor = ORB_LIGHT_GRAY;
 }
 
 String HomeWidget::getName() {

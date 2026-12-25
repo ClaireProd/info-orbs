@@ -37,6 +37,8 @@
 #define ORB_YELLOW 0xFD80 // #FFB000
 #define ORB_ORANGE 0xFA60 // #FF4D00
 #define ORB_VIOLET 0x999F // #9933FF
+#define ORB_LIGHT_GRAY 0xADB8 // #ADB8B8
+#define ORB_DARK_GRAY 0x2187 // #26323D
 
 // ============= END OF USER CONFIGURATION =================================================================
 
