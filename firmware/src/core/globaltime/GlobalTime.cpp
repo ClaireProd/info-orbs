@@ -43,7 +43,7 @@ void GlobalTime::updateTime() {
         m_month = month(m_unixEpoch);
         m_monthName = LOC_MONTH[m_month - 1];
         m_year = year(m_unixEpoch);
-        m_weekday = LOC_WEEKDAY[(weekday(m_unixEpoch)) -1];
+        m_weekday = LOC_WEEKDAY[(weekday(m_unixEpoch)) - 1];
         m_time = String(m_hour) + ":" + (m_minute < 10 ? "0" + String(m_minute) : String(m_minute));
     }
 }
@@ -118,6 +118,8 @@ String GlobalTime::getDayAndMonth() {
     String retVal = LOC_FORMAT_DAYMONTH;
     retVal.replace("%d", String(m_day));
     retVal.replace("%B", m_monthName);
+    retVal.replace("%a", LOC_WEEKDAY_SHORT[weekday(m_unixEpoch) - 1]);
+    retVal.replace("%b", LOC_MONTH_SHORT[m_month - 1]);
     return retVal;
 #else
     return m_monthName + " " + String(m_day);

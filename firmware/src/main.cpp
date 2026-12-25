@@ -4,6 +4,7 @@
 #include "Utils.h"
 #include "WidgetSet.h"
 #include "config_helper.h"
+#include "homewidget/HomeWidget.h"
 #include "icons.h"
 #include "weatherwidget/WeatherWidget.h"
 #include "wifiwidget/WifiWidget.h"
@@ -25,6 +26,7 @@ Button buttonRight(BUTTON_RIGHT);
 GlobalTime *globalTime; // Initialize the global time
 
 WifiWidget *wifiWidget{nullptr};
+HomeWidget *homeWidget{nullptr};
 
 ScreenManager *sm;
 WidgetSet *widgetSet;
@@ -98,12 +100,16 @@ void setup() {
     pinMode(BUSY_PIN, OUTPUT);
     Serial.println("Connecting to WiFi");
 
+    homeWidget = new HomeWidget(*sm);
+    homeWidget->drawOffline();
+
     wifiWidget = new WifiWidget(*sm);
     wifiWidget->setup();
 
     globalTime = GlobalTime::getInstance();
 
-    widgetSet->add(new WeatherWidget(*sm));
+    widgetSet->add(homeWidget);
+    // widgetSet->add(new WeatherWidget(*sm));
 
     m_widgetCycleDelayPrev = millis();
 }
@@ -116,15 +122,9 @@ void checkCycleWidgets() {
 }
 
 void checkButtons() {
-    // Reset cycle timer whenever a button is pressed
-    if (buttonLeft.pressedShort()) {
-        // Left short press cycles widgets backward
-        Serial.println("Left button short pressed -> switch to prev Widget");
-        m_widgetCycleDelayPrev = millis();
-        widgetSet->prev();
-    } else if (buttonRight.pressedShort()) {
-        // Right short press cycles widgets forward
-        Serial.println("Right button short pressed -> switch to next Widget");
+    if (buttonOK.pressedShort()) {
+        // Middle short press cycles widgets forward
+        Serial.println("Middle button short pressed -> switch to next Widget");
         m_widgetCycleDelayPrev = millis();
         widgetSet->next();
     } else {
@@ -164,6 +164,7 @@ void loop() {
         checkButtons();
 
         widgetSet->updateCurrent();
+        homeWidget->update();
         widgetSet->updateBrightnessByTime(globalTime->getHour24());
         widgetSet->drawCurrent();
 

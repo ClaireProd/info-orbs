@@ -9,6 +9,8 @@
 #include <TFT_eSPI.h>
 
 #define NUM_SCREENS 5
+#define SCREEN_HEIGHT 240
+#define SCREEN_WIDTH 240
 
 #ifndef DEFAULT_FONT
     #define DEFAULT_FONT ROBOTO_REGULAR

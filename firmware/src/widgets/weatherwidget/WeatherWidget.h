@@ -52,12 +52,7 @@ private:
 
     WeatherDataModel model;
 
-// This is a hack to support old config.h files that have WEATHER_LOCAION instead of LOCATION.
-#ifndef WEATHER_LOCATION
-    #define WEATHER_LOCATION WEATHER_LOCAION
-#endif
-
-    const String weatherLocation = WEATHER_LOCATION;
+    const String weatherLocation = "Lausanne, Switzerland";
 #ifdef WEATHER_UNITS_METRIC
     const String weatherUnits = "metric";
 #else

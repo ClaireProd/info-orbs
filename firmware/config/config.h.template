@@ -17,10 +17,8 @@
 // CLOCK CONFIGURATION
 #define FORMAT_24_HOUR false            // Toggle 24 hour clock vs 12 hour clock, change between true/false
 
-// WEATHER CONFIGURATION
-#define WEATHER_LOCATION "Victoria, BC" // City/state for the weather, look it up on https://www.visualcrossing.com/weather-data
-#define WEATHER_SCREEN_MODE Dark        // Can be either Light or Dark
-#define WEATHER_UNITS_METRIC            // Comment this line out (or delete it) if you want imperial units for the weather
+// SCREEN MODE
+#define SCREEN_MODE Dark        // Can be either Light or Dark
 
 // WIFI CONFIGURATION
 // Normally WiFi should be configured using a smartphone or computer to connect to the Info-Orbs

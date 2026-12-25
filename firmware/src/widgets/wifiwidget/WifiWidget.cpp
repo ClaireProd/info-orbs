@@ -55,6 +55,7 @@ void WifiWidget::setup() {
 
     wifimgr.setCleanConnect(true);
     wifimgr.setConnectRetries(5);
+    wifimgr.setConnectTimeout(5);
 
     // WiFiManager automatically connects using saved credentials...
     if (wifimgr.autoConnect(m_apssid.c_str())) {
