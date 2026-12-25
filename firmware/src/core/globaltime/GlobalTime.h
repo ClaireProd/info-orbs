@@ -39,7 +39,8 @@ class GlobalTime {
 public:
     static GlobalTime *getInstance();
 
-    void updateTime();
+    bool syncWithNetwork(); // Blocks while waiting for the servers
+    void updateTime(); // Never blocks
     void getHourAndMinute(int &hour, int &minute);
     int getHour();
     int getHour24();

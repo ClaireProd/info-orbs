@@ -8,6 +8,7 @@
 #define INVERTED_ORBS false                       // Set to true if using InfoOrbs upside down. Inverts screens and re-orders screens and buttons.
 #define WIDGET_CYCLE_DELAY 0                      // Automatically cycle widgets every X seconds, set to 0 to disable
 #define LOCALE EN                                 // Language selection for Month and Weekday - possible values are EN, DE, FR
+#define WEATHER_UNITS_METRIC // Metric units, and date written as "Jeu. 24 déc." instead of "Decembre 24"
 
 // NIGHTTIME DIMMING
 //#define DIM_START_HOUR 22  // Dim the screens at this time (24h format)
@@ -29,6 +30,13 @@
 
 // TRUETYPE FONT CONFIGURATION
 //#define DEFAULT_FONT ROBOTO_REGULAR
+
+// COLORS (RGB565)
+#define ORB_BLUE   0x055F // #00AAFF
+#define ORB_GREEN  0x072B // #00E65A
+#define ORB_YELLOW 0xFD80 // #FFB000
+#define ORB_ORANGE 0xFA60 // #FF4D00
+#define ORB_VIOLET 0x999F // #9933FF
 
 // ============= END OF USER CONFIGURATION =================================================================
 

@@ -6,8 +6,6 @@
 #include "config_helper.h"
 #include "homewidget/HomeWidget.h"
 #include "icons.h"
-#include "weatherwidget/WeatherWidget.h"
-#include "wifiwidget/WifiWidget.h"
 #include <Arduino.h>
 
 TFT_eSPI tft = TFT_eSPI();
@@ -23,25 +21,10 @@ Button buttonLeft(BUTTON_LEFT);
 Button buttonOK(BUTTON_OK);
 Button buttonRight(BUTTON_RIGHT);
 
-GlobalTime *globalTime; // Initialize the global time
-
-WifiWidget *wifiWidget{nullptr};
 HomeWidget *homeWidget{nullptr};
 
 ScreenManager *sm;
 WidgetSet *widgetSet;
-
-// This function should probably be moved somewhere else
-bool tft_output(int16_t x, int16_t y, uint16_t w, uint16_t h, uint16_t *bitmap) {
-    if (y >= tft.height())
-        return 0;
-    // Dim bitmap
-    for (int i = 0; i < w * h; i++) {
-        bitmap[i] = Utils::rgb565dim(bitmap[i], sm->getBrightness(), true);
-    }
-    tft.pushImage(x, y, w, h, bitmap);
-    return 1;
-}
 
 /**
  * The ISR handlers must be static
@@ -65,51 +48,45 @@ void setup() {
     Serial.println();
     Serial.println("Starting up...");
 
-    TJpgDec.setSwapBytes(true); // JPEG rendering setup
-    TJpgDec.setCallback(tft_output);
+    int fontSize = 150;
+
     setupButtons();
 
     sm = new ScreenManager(tft);
     sm->fillAllScreens(TFT_BLACK);
-    sm->setFontColor(TFT_WHITE);
 
-    sm->selectScreen(0);
-    sm->drawCentreString("Bonjour " + String(NAME), ScreenCenterX, ScreenCenterY, 29);
+    std::vector<uint16_t> colors = {ORB_BLUE, ORB_GREEN, ORB_YELLOW, ORB_ORANGE, ORB_VIOLET};
 
-    sm->selectScreen(1);
-    sm->drawCentreString("Info Orbs", ScreenCenterX, ScreenCenterY - 50, 22);
-    sm->drawCentreString("by", ScreenCenterX, ScreenCenterY - 5, 22);
-    sm->drawCentreString("brett.tech", ScreenCenterX, ScreenCenterY + 30, 22);
-    sm->setFontColor(TFT_RED);
-    sm->drawCentreString("version: 1.1.0", ScreenCenterX, ScreenCenterY + 65, 14);
+    std::string str = "PARCS";
 
-    sm->selectScreen(2);
+    for (std::size_t i = 0; i < str.size(); ++i) {
+        char &c = str[i]; // Référence directe vers le caractère dans str
 
-    TJpgDec.setJpgScale(1);
-    TJpgDec.drawJpg(0, 0, logo_start, logo_end - logo_start);
+        delay(150);
+        sm->setFontColor(colors[i % colors.size()]);
+        sm->selectScreen(i % NUM_SCREENS);
+        sm->drawCentreString(String(c), ScreenCenterX, ScreenCenterY, fontSize);
+    }
 
+    delay(1000);
     widgetSet = new WidgetSet(sm);
-
 #ifdef GC9A01_DRIVER
     Serial.println("GC9A01 Driver");
 #endif
 #if HARDWARE == WOKWI
     Serial.println("Wokwi Build");
 #endif
-
     pinMode(BUSY_PIN, OUTPUT);
-    Serial.println("Connecting to WiFi");
+
+    for (int i = 0; i < 5; i++) {
+        sm->selectScreen(i);
+        sm->fillScreen(TFT_BLACK);
+        delay(100);
+    }
 
     homeWidget = new HomeWidget(*sm);
-    homeWidget->drawOffline();
-
-    wifiWidget = new WifiWidget(*sm);
-    wifiWidget->setup();
-
-    globalTime = GlobalTime::getInstance();
-
     widgetSet->add(homeWidget);
-    // widgetSet->add(new WeatherWidget(*sm));
+    widgetSet->drawCurrent(); // Everything is grey until the first update() starts the Wi-Fi
 
     m_widgetCycleDelayPrev = millis();
 }
@@ -122,7 +99,8 @@ void checkCycleWidgets() {
 }
 
 void checkButtons() {
-    if (buttonOK.pressedShort()) {
+    // Without Wi-Fi, navigation is locked: the press only goes to the current widget
+    if (homeWidget->isWifiConnected() && buttonOK.pressedShort()) {
         // Middle short press cycles widgets forward
         Serial.println("Middle button short pressed -> switch to next Widget");
         m_widgetCycleDelayPrev = millis();
@@ -150,24 +128,19 @@ void checkButtons() {
 }
 
 void loop() {
-    if (wifiWidget->isConnected() == false) {
-        wifiWidget->update();
-        wifiWidget->draw();
-        widgetSet->setClearScreensOnDrawCurrent(); // Clear screen after wifiWidget
-        delay(100);
-    } else {
-        if (!widgetSet->initialUpdateDone()) {
-            widgetSet->initializeAllWidgetsData();
-        }
-        globalTime->updateTime();
-
-        checkButtons();
-
+    // The home widget owns the Wi-Fi, so it is updated even when another widget is shown
+    homeWidget->update();
+    if (widgetSet->getCurrent() != homeWidget) {
         widgetSet->updateCurrent();
-        homeWidget->update();
-        widgetSet->updateBrightnessByTime(globalTime->getHour24());
-        widgetSet->drawCurrent();
+    }
 
+    checkButtons();
+    if (homeWidget->isWifiConnected()) {
         checkCycleWidgets();
     }
+
+    if (homeWidget->isTimeKnown()) {
+        widgetSet->updateBrightnessByTime(GlobalTime::getInstance()->getHour24());
+    }
+    widgetSet->drawCurrent();
 }

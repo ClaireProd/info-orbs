@@ -22,12 +22,16 @@ GlobalTime *GlobalTime::getInstance() {
     return m_instance;
 }
 
+bool GlobalTime::syncWithNetwork() {
+    if (m_timeZoneOffset == -1 || (m_nextTimeZoneUpdate > 0 && m_unixEpoch > m_nextTimeZoneUpdate)) {
+        getTimeZoneOffsetFromAPI();
+    }
+    m_timeClient->update();
+    return m_timeZoneOffset != -1 && m_timeClient->isTimeSet();
+}
+
 void GlobalTime::updateTime() {
     if (millis() - m_updateTimer > m_oneSecond) {
-        if (m_timeZoneOffset == -1 || (m_nextTimeZoneUpdate > 0 && m_unixEpoch > m_nextTimeZoneUpdate)) {
-            getTimeZoneOffsetFromAPI();
-        }
-        m_timeClient->update();
         m_unixEpoch = m_timeClient->getEpochTime();
         m_updateTimer = millis();
         m_minute = minute(m_unixEpoch);
