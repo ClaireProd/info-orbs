@@ -5,6 +5,7 @@
 #include "Utils.h"
 #include "Widget.h"
 #include "config_helper.h"
+#include "parkcatalog/ParkCatalog.h"
 #include <HTTPClient.h>
 #include <WiFiManager.h>
 #include <atomic>
@@ -15,14 +16,6 @@ enum class WifiState {
     Connected,
     Lost,
     Portal
-};
-
-enum class ApiStatus {
-    Unknown,
-    Paused,
-    Loading,
-    Online,
-    Offline
 };
 
 enum class NetworkJob {
@@ -61,11 +54,7 @@ private:
     void displayWifiStatus(int displayIndex);
     void displayNetwork(int displayIndex);
 
-    void clearDisplay(int displayIndex);
-    void drawRing(uint32_t color);
-    void drawSpinner();
-    void animateSpinners();
-    bool isSpinning(int displayIndex);
+    bool isSpinning(int displayIndex) override;
 
     int getClockStamp() { return isTimeKnown() ? m_time->getHour() * 60 + m_time->getMinute() : -1; }
     void configureColors();
@@ -91,15 +80,11 @@ private:
     WifiState m_drawnWifiState{WifiState::Idle};
     ApiStatus m_drawnApiStatus{ApiStatus::Unknown};
     int m_drawnClockStamp{-1};
-    int m_spinnerAngle{180}; // TFT_eSPI angles: 0 is at the bottom, clockwise
-    unsigned long m_lastSpinnerStep{0};
 
     ScreenMode m_screenMode = Dark;
     uint16_t m_foregroundColor;
     uint16_t m_foregroundSoftColor;
-    uint16_t m_backgroundColor;
 
-    const int centre = SCREEN_WIDTH / 2;
     const String httpRequestAddress = "https://queue-times.com/parks.json";
 };
 #endif // HOMEWIDGET_H

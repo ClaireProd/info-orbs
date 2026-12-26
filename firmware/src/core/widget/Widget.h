@@ -18,6 +18,17 @@ public:
 
 protected:
     void drawText(const String &text, int y, int size, uint32_t color);
+    void clearDisplay(int displayIndex);
+    void drawRing(uint32_t color);
+    void drawSpinner();
+    void animateSpinners();
+    virtual bool isSpinning(int displayIndex) { return false; }
+
     ScreenManager &m_manager;
+    uint16_t m_backgroundColor{TFT_BLACK};
+
+private:
+    int m_spinnerAngle{180}; // TFT_eSPI angles: 0 is at the bottom, clockwise
+    unsigned long m_lastSpinnerStep{0};
 };
 #endif // WIDGET_H

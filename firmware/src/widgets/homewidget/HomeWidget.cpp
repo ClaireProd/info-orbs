@@ -17,12 +17,6 @@ const unsigned long timeSyncDelay = 60000;
 const unsigned long timeRetryDelay = 5000;
 const uint32_t networkTaskMemory = 10240; // Bytes. HTTPS needs a lot
 
-const int ringOuterRadius = 117;
-const int ringInnerRadius = 107;
-const int spinnerLength = 100; // Degrees. Must be a multiple of spinnerStep
-const int spinnerStep = 10;
-const unsigned long spinnerDelay = 40;
-
 HomeWidget::HomeWidget(ScreenManager &manager) : Widget(manager) {}
 
 HomeWidget::~HomeWidget() {}
@@ -119,6 +113,7 @@ void HomeWidget::onWifiConnected() {
     Serial.printf("Connected to WiFi, IP address: %s\n", WiFi.localIP().toString().c_str());
     m_apiStatus = ApiStatus::Loading;
     m_wifiState = WifiState::Connected;
+    startJob(NetworkJob::Api);
 }
 
 void HomeWidget::onWifiLost() {
@@ -190,13 +185,11 @@ void HomeWidget::finishJob() {
 }
 
 ApiStatus HomeWidget::getApiStatus() {
-    HTTPClient http;
-    http.begin(httpRequestAddress);
-    const int httpCode = http.GET(); // Blocks the network task until the answer or the timeout
-    http.end();
+    ParkCatalog *catalog = ParkCatalog::getInstance();
 
-    Serial.printf("Queue-Times answered with code %d\n", httpCode); // Negative: no answer
-    return httpCode == HTTP_CODE_OK ? ApiStatus::Online : ApiStatus::Offline;
+    catalog->syncWithApi();
+
+    return catalog->getApiStatus();
 }
 
 // ---------- Display ----------
@@ -338,40 +331,6 @@ void HomeWidget::displayNetwork(int displayIndex) {
 }
 
 // ---------- Drawing helpers ----------
-
-void HomeWidget::clearDisplay(int displayIndex) {
-    m_manager.selectScreen(displayIndex);
-    m_manager.fillScreen(m_backgroundColor);
-}
-
-void HomeWidget::drawRing(uint32_t color) {
-    m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, 0, 360, color, m_backgroundColor);
-}
-
-void HomeWidget::drawSpinner() {
-    const int head = (m_spinnerAngle + spinnerLength) % 360;
-    drawRing(ORB_DARK_GRAY);
-    m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, m_spinnerAngle, head, ORB_BLUE, m_backgroundColor);
-}
-
-void HomeWidget::animateSpinners() {
-    if (millis() - m_lastSpinnerStep < spinnerDelay) {
-        return;
-    }
-    m_lastSpinnerStep = millis();
-
-    const int tail = m_spinnerAngle;
-    const int head = (tail + spinnerLength) % 360;
-    m_spinnerAngle = (tail + spinnerStep) % 360;
-
-    for (int i = 0; i < NUM_SCREENS; i++) {
-        if (isSpinning(i)) {
-            m_manager.selectScreen(i);
-            m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, head, head + spinnerStep, ORB_BLUE, m_backgroundColor);
-            m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, tail, tail + spinnerStep, ORB_DARK_GRAY, m_backgroundColor);
-        }
-    }
-}
 
 bool HomeWidget::isSpinning(int displayIndex) {
     switch (displayIndex) {
