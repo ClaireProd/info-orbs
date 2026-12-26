@@ -6,6 +6,7 @@
 #include "config_helper.h"
 #include "homewidget/HomeWidget.h"
 #include "icons.h"
+#include "settingswidget/SettingsWidget.h"
 #include <Arduino.h>
 
 TFT_eSPI tft = TFT_eSPI();
@@ -22,6 +23,7 @@ Button buttonOK(BUTTON_OK);
 Button buttonRight(BUTTON_RIGHT);
 
 HomeWidget *homeWidget{nullptr};
+SettingsWidget *settingsWidget{nullptr};
 
 ScreenManager *sm;
 WidgetSet *widgetSet;
@@ -85,7 +87,9 @@ void setup() {
     }
 
     homeWidget = new HomeWidget(*sm);
+    settingsWidget = new SettingsWidget(*sm);
     widgetSet->add(homeWidget);
+    widgetSet->add(settingsWidget);
     widgetSet->drawCurrent(); // Everything is grey until the first update() starts the Wi-Fi
 
     m_widgetCycleDelayPrev = millis();
