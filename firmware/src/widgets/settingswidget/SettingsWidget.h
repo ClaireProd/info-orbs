@@ -11,7 +11,7 @@
 #include <atomic>
 
 enum SettingsScreen {
-    UNSET,
+    UNSET = -1,
     PARK,
     COASTER,
     LOOP,
@@ -39,6 +39,7 @@ public:
     void draw(bool force = false) override;
     void buttonPressed(uint8_t buttonId, ButtonState state) override;
     String getName() override;
+    bool isInCycle() override { return false; } // Only opened by holding OK
 
 private:
     void displayPark(int displayIndex);

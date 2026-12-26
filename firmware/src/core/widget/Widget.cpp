@@ -30,6 +30,21 @@ void Widget::drawRing(uint32_t color) {
     m_manager.drawArc(SCREEN_WIDTH / 2, SCREEN_WIDTH / 2, ringOuterRadius, ringInnerRadius, 0, 360, color, m_backgroundColor);
 }
 
+void Widget::drawHoldBackground() {
+    for (int i = 0; i < NUM_SCREENS; i++) {
+        m_manager.selectScreen(i);
+        drawRing(ORB_DARK_GRAY);
+    }
+}
+
+void Widget::drawHoldStep(int step) {
+    const int stepAngle = 360 / holdStepsPerScreen;
+    const int start = (180 + (step % holdStepsPerScreen) * stepAngle) % 360; // 180 is the top
+
+    m_manager.selectScreen(step / holdStepsPerScreen);
+    m_manager.drawArc(SCREEN_WIDTH / 2, SCREEN_WIDTH / 2, ringOuterRadius, ringInnerRadius, start, start + stepAngle, ORB_YELLOW, m_backgroundColor);
+}
+
 void Widget::drawSpinner() {
     const int head = (m_spinnerAngle + spinnerLength) % 360;
     drawRing(ORB_DARK_GRAY);

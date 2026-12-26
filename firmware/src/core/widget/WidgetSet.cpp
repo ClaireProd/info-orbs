@@ -39,10 +39,12 @@ void WidgetSet::setClearScreensOnDrawCurrent() {
 }
 
 void WidgetSet::next() {
-    m_currentWidget++;
-    if (m_currentWidget >= m_widgetCount) {
-        m_currentWidget = 0;
-    }
+    do {
+        m_currentWidget++;
+        if (m_currentWidget >= m_widgetCount) {
+            m_currentWidget = 0;
+        }
+    } while (!getCurrent()->isInCycle());
     switchWidget();
 }
 
@@ -52,6 +54,16 @@ void WidgetSet::prev() {
         m_currentWidget = m_widgetCount - 1;
     }
     switchWidget();
+}
+
+void WidgetSet::goTo(Widget *widget) {
+    for (int8_t i = 0; i < m_widgetCount; i++) {
+        if (m_widgets[i] == widget) {
+            m_currentWidget = i;
+            switchWidget();
+            return;
+        }
+    }
 }
 
 void WidgetSet::switchWidget() {

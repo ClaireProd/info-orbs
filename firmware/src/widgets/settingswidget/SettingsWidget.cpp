@@ -4,12 +4,6 @@
 #include "config_helper.h"
 #include <WiFi.h>
 
-const int parkScreen = 0;
-const int coasterScreen = 1;
-const int loopScreen = 2;
-const int saveScreen = 3;
-const int infosScreen = 4;
-
 SettingsWidget::SettingsWidget(ScreenManager &manager) : Widget(manager) {}
 
 SettingsWidget::~SettingsWidget() {}
@@ -23,15 +17,39 @@ void SettingsWidget::update(bool force) {
 
 void SettingsWidget::draw(bool force) {
     if (force) {
-        displayPark(parkScreen);
-        displayCoaster(coasterScreen);
-        displayLoop(loopScreen);
-        displaySave(saveScreen);
-        displayInfos(infosScreen);
+        displayPark(SettingsScreen::PARK);
+        displayCoaster(SettingsScreen::COASTER);
+        displayLoop(SettingsScreen::LOOP);
+        displaySave(SettingsScreen::SAVE);
+        displayInfos(SettingsScreen::INFOS);
     }
-}
 
-void SettingsWidget::buttonPressed(uint8_t buttonId, ButtonState state) {
+    Serial.printf("SettingsWidget::draw() - activeScreen: %d, drawnActiveScreen: %d\n", static_cast<int>(m_activeScreen), static_cast<int>(m_drawnActiveScreen));
+
+    if (m_activeScreen != m_drawnActiveScreen) {
+        m_drawnActiveScreen = m_activeScreen;
+
+        switch (m_activeScreen) {
+        case SettingsScreen::PARK:
+            displaySave(SettingsScreen::SAVE);
+            displayPark(SettingsScreen::PARK);
+            break;
+        case SettingsScreen::COASTER:
+            displayPark(SettingsScreen::PARK);
+            displayCoaster(SettingsScreen::COASTER);
+            break;
+        case SettingsScreen::LOOP:
+            displayCoaster(SettingsScreen::COASTER);
+            displayLoop(SettingsScreen::LOOP);
+            break;
+        case SettingsScreen::SAVE:
+            displayLoop(SettingsScreen::LOOP);
+            displaySave(SettingsScreen::SAVE);
+            break;
+        default:
+            break;
+        }
+    }
 }
 
 String SettingsWidget::getName() {
@@ -39,12 +57,21 @@ String SettingsWidget::getName() {
 }
 
 void SettingsWidget::displayCoaster(int displayIndex) {
+    m_manager.selectScreen(displayIndex);
+    bool isActive = m_activeScreen == SettingsScreen::COASTER;
+    drawRing(isActive ? m_activeColor : m_backgroundColor);
 }
 
 void SettingsWidget::displayLoop(int displayIndex) {
+    m_manager.selectScreen(displayIndex);
+    bool isActive = m_activeScreen == SettingsScreen::LOOP;
+    drawRing(isActive ? m_activeColor : m_backgroundColor);
 }
 
 void SettingsWidget::displaySave(int displayIndex) {
+    m_manager.selectScreen(displayIndex);
+    bool isActive = m_activeScreen == SettingsScreen::SAVE;
+    drawRing(isActive ? m_activeColor : m_backgroundColor);
 }
 
 void SettingsWidget::displayInfos(int displayIndex) {
@@ -86,4 +113,28 @@ void SettingsWidget::configureColors() {
     m_backgroundColor = m_screenMode == Light ? TFT_WHITE : TFT_BLACK;
     m_foregroundSoftColor = ORB_LIGHT_GRAY;
     m_activeColor = ORB_BLUE;
+}
+
+void SettingsWidget::buttonPressed(uint8_t buttonId, ButtonState state) {
+    if (state == BTN_NOTHING) {
+        return;
+    }
+
+    switch (buttonId) {
+    case BUTTON_LEFT:
+        if (state == BTN_SHORT) {
+            // Handle short press on button 0
+        }
+        break;
+    case BUTTON_OK:
+        if (state == BTN_SHORT) {
+            m_activeScreen = static_cast<SettingsScreen>((m_activeScreen + 1) % 4);
+        }
+        break;
+    case BUTTON_RIGHT:
+        if (state == BTN_SHORT) {
+            // Handle short press on button 2
+        }
+        break;
+    }
 }

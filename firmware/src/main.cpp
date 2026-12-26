@@ -21,6 +21,15 @@ SettingsWidget *settingsWidget{nullptr};
 ScreenManager *sm;
 WidgetSet *widgetSet;
 
+// Holding OK opens the settings
+const unsigned long holdVisibleDelay = 500; // Below, it is a short press: nothing is shown
+const unsigned long holdDuration = 5000;
+const int holdTotalSteps = NUM_SCREENS * Widget::holdStepsPerScreen;
+
+unsigned long okPressedSince{0};
+int holdStepsDrawn{0}; // 0: the progress is not on the screens
+bool ignoreOkRelease{false};
+
 /**
  * The ISR handlers must be static
  */
@@ -87,16 +96,22 @@ void setup() {
 }
 
 void checkButtons() {
+    ButtonState leftState = buttonLeft.getState();
+    ButtonState middleState = buttonOK.getState();
+    ButtonState rightState = buttonRight.getState();
+
+    // The release that ends the 5 s hold must not act inside the settings
+    if (ignoreOkRelease && middleState != BTN_NOTHING) {
+        middleState = BTN_NOTHING;
+        ignoreOkRelease = false;
+    }
+
     // Without Wi-Fi, navigation is locked: the press only goes to the current widget
-    if (homeWidget->isWifiConnected() && buttonOK.pressedShort()) {
+    if (homeWidget->isWifiConnected() && middleState == BTN_SHORT && widgetSet->getCurrent() != settingsWidget) {
         // Middle short press goes to the next widget
         Serial.println("Middle button short pressed -> switch to next Widget");
         widgetSet->next();
     } else {
-        ButtonState leftState = buttonLeft.getState();
-        ButtonState middleState = buttonOK.getState();
-        ButtonState rightState = buttonRight.getState();
-
         // Everying else that is not BTN_NOTHING will be forwarded to the current widget
         if (leftState != BTN_NOTHING) {
             Serial.printf("Left button pressed, state=%d\n", leftState);
@@ -111,6 +126,44 @@ void checkButtons() {
     }
 }
 
+void checkSettingsHold() {
+    const bool isHolding = buttonOK.isPressed() && homeWidget->isWifiConnected() && widgetSet->getCurrent() != settingsWidget;
+
+    if (!isHolding) {
+        okPressedSince = millis();
+        if (holdStepsDrawn > 0) {
+            // Released too early: the current widget takes its screens back
+            holdStepsDrawn = 0;
+            widgetSet->setClearScreensOnDrawCurrent();
+        }
+        return;
+    }
+
+    const unsigned long heldTime = millis() - okPressedSince;
+    if (heldTime < holdVisibleDelay) {
+        return;
+    }
+
+    if (holdStepsDrawn == 0) {
+        widgetSet->getCurrent()->drawHoldBackground();
+    }
+
+    // Draw only the steps that are missing since the last loop()
+    const int targetSteps = min(heldTime, holdDuration) * holdTotalSteps / holdDuration;
+    while (holdStepsDrawn < targetSteps) {
+        widgetSet->getCurrent()->drawHoldStep(holdStepsDrawn);
+        holdStepsDrawn++;
+    }
+
+    if (heldTime >= holdDuration) {
+        Serial.println("Middle button held 5 s -> open settings");
+        holdStepsDrawn = 0;
+        ignoreOkRelease = true;
+        settingsWidget->setup();
+        widgetSet->goTo(settingsWidget);
+    }
+}
+
 void loop() {
     // The home widget owns the Wi-Fi, so it is updated even when another widget is shown
     homeWidget->update();
@@ -119,6 +172,11 @@ void loop() {
     }
 
     checkButtons();
+    checkSettingsHold();
+
+    if (holdStepsDrawn > 0) {
+        return; // The progress is on the screens: the widget must not draw over it
+    }
 
     if (homeWidget->isTimeKnown()) {
         widgetSet->updateBrightnessByTime(GlobalTime::getInstance()->getHour24());

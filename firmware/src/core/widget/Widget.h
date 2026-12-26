@@ -14,7 +14,12 @@ public:
     virtual void draw(bool force = false) = 0;
     virtual void buttonPressed(uint8_t buttonId, ButtonState state) = 0;
     virtual String getName() = 0;
+    virtual bool isInCycle() { return true; }
     void setBusy(bool busy);
+
+    static const int holdStepsPerScreen = 36;
+    void drawHoldBackground();
+    void drawHoldStep(int step);
 
 protected:
     void drawText(const String &text, int y, int size, uint32_t color);

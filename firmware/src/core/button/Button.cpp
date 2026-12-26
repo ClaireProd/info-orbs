@@ -61,6 +61,10 @@ bool Button::pressedLong() {
     return (m_state == BTN_LONG && has_changed());
 }
 
+bool Button::isPressed() {
+    return digitalRead(m_pin) == PRESSED_LEVEL;
+}
+
 ButtonState Button::getState() {
     if (has_changed()) {
         return m_state;

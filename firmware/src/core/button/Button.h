@@ -17,6 +17,7 @@ public:
     bool pressedMedium();
     bool pressedLong();
     ButtonState getState();
+    bool isPressed(); // Right now, unlike getState() which only knows about a press once it is over
     void isrButtonChange();
 
 #if BUTTON_MODE == INPUT_PULLDOWN
