@@ -90,12 +90,6 @@ Once you're done this, you can flash the firmware to your orbs by holding the "b
   #define TIMEZONE_API_LOCATION "America/Vancouver" // Use timezone from this   list: https://timezonedb.com/time-zones
   ```
 
-- If you want your orbs to automatically cycle widgets, you can change the number from 0 in the below line of code for how many seconds you want to wait between switching, and this will enable that functionality
-
-  ```c
-  #define WIDGET_CYCLE_DELAY 0 // Automatically cycle widgets every X seconds, set   to 0 to disable
-  ```
-
 - If you want your orbs to "dim" at certain hours of the day you need to uncomment (remove the `//` at the beginning of the below three lines of code then adjust the starting hour, ending hour, and brightness which you want the dimming to occur.
   ```c
   //#define DIM_START_HOUR 22  // Dim the screens at this time (24h format)

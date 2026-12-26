@@ -11,13 +11,6 @@
 
 TFT_eSPI tft = TFT_eSPI();
 
-#ifdef WIDGET_CYCLE_DELAY
-unsigned long m_widgetCycleDelay = WIDGET_CYCLE_DELAY * 1000; // Automatically cycle widgets every X seconds, set to 0 to disable
-#else
-unsigned long m_widgetCycleDelay = 0;
-#endif
-unsigned long m_widgetCycleDelayPrev = 0;
-
 Button buttonLeft(BUTTON_LEFT);
 Button buttonOK(BUTTON_OK);
 Button buttonRight(BUTTON_RIGHT);
@@ -91,23 +84,13 @@ void setup() {
     widgetSet->add(homeWidget);
     widgetSet->add(settingsWidget);
     widgetSet->drawCurrent(); // Everything is grey until the first update() starts the Wi-Fi
-
-    m_widgetCycleDelayPrev = millis();
-}
-
-void checkCycleWidgets() {
-    if (m_widgetCycleDelay > 0 && (m_widgetCycleDelayPrev == 0 || (millis() - m_widgetCycleDelayPrev) >= m_widgetCycleDelay)) {
-        widgetSet->next();
-        m_widgetCycleDelayPrev = millis();
-    }
 }
 
 void checkButtons() {
     // Without Wi-Fi, navigation is locked: the press only goes to the current widget
     if (homeWidget->isWifiConnected() && buttonOK.pressedShort()) {
-        // Middle short press cycles widgets forward
+        // Middle short press goes to the next widget
         Serial.println("Middle button short pressed -> switch to next Widget");
-        m_widgetCycleDelayPrev = millis();
         widgetSet->next();
     } else {
         ButtonState leftState = buttonLeft.getState();
@@ -117,15 +100,12 @@ void checkButtons() {
         // Everying else that is not BTN_NOTHING will be forwarded to the current widget
         if (leftState != BTN_NOTHING) {
             Serial.printf("Left button pressed, state=%d\n", leftState);
-            m_widgetCycleDelayPrev = millis();
             widgetSet->buttonPressed(BUTTON_LEFT, leftState);
         } else if (middleState != BTN_NOTHING) {
             Serial.printf("Middle button pressed, state=%d\n", middleState);
-            m_widgetCycleDelayPrev = millis();
             widgetSet->buttonPressed(BUTTON_OK, middleState);
         } else if (rightState != BTN_NOTHING) {
             Serial.printf("Right button pressed, state=%d\n", rightState);
-            m_widgetCycleDelayPrev = millis();
             widgetSet->buttonPressed(BUTTON_RIGHT, rightState);
         }
     }
@@ -139,9 +119,6 @@ void loop() {
     }
 
     checkButtons();
-    if (homeWidget->isWifiConnected()) {
-        checkCycleWidgets();
-    }
 
     if (homeWidget->isTimeKnown()) {
         widgetSet->updateBrightnessByTime(GlobalTime::getInstance()->getHour24());
