@@ -13,7 +13,7 @@
 #define SCREEN_WIDTH 240
 
 #ifndef DEFAULT_FONT
-    #define DEFAULT_FONT ROBOTO_REGULAR
+    #define DEFAULT_FONT ROBOTO_MEDIUM
 #endif
 
 #ifndef TFT_BRIGHTNESS

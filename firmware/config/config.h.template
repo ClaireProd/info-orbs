@@ -29,7 +29,7 @@
 //#define WIFI_PASS "WiFiPassword" // Wifi router password
 
 // TRUETYPE FONT CONFIGURATION
-//#define DEFAULT_FONT ROBOTO_REGULAR
+//#define DEFAULT_FONT ROBOTO_MEDIUM
 
 // COLORS (RGB565)
 #define ORB_BLUE   0x055F // #00AAFF

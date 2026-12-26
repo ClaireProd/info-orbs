@@ -17,6 +17,7 @@ public:
     void setBusy(bool busy);
 
 protected:
+    void drawText(const String &text, int y, int size, uint32_t color);
     ScreenManager &m_manager;
 };
 #endif // WIDGET_H

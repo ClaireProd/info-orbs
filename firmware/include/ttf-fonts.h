@@ -6,7 +6,7 @@
 // All available TTF fonts
 enum TTF_Font {
     NONE,
-    ROBOTO_REGULAR
+    ROBOTO_MEDIUM
 };
 
 struct TTF_FontMetric {
@@ -15,12 +15,12 @@ struct TTF_FontMetric {
 };
 
 // Set scaling factor for each font if necessary
-const TTF_FontMetric ttfFontMetrics[] = {{ROBOTO_REGULAR, 1.37}};
+const TTF_FontMetric ttfFontMetrics[] = {{ROBOTO_MEDIUM, 1}};
 
 // These symbols are generated from the files specified in platformio.ini under 'board_build.embed_files'
 // See https://docs.platformio.org/en/latest/platforms/espressif32.html#embedding-binary-data for more info
 
-extern const byte robotoRegular_start[] asm("_binary_fonts_RobotoRegular_ttf_start");
-extern const byte robotoRegular_end[] asm("_binary_fonts_RobotoRegular_ttf_end");
+extern const byte robotoMedium_start[] asm("_binary_fonts_RobotoMedium_ttf_start");
+extern const byte robotoMedium_end[] asm("_binary_fonts_RobotoMedium_ttf_end");
 
 #endif

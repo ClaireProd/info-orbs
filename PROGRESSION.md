@@ -13,41 +13,41 @@ Une étape est finie quand la ligne **Réussi quand** est vraie sur l'appareil. 
 
 - [x] Ma branche Git est créée
 - [x] Je sais expliquer `selectScreen`, `setFontColor` et `drawCentreString`
-- [ ] Mon texte s'affiche au démarrage
-- [ ] **Réussi quand :** mon prénom est sur l'écran que j'avais prévu
+- [x] Mon texte s'affiche au démarrage
+- [x] **Réussi quand :** mon prénom est sur l'écran que j'avais prévu
 
 ### Étape 2 : enquêter sur deux bugs existants
 
-- [ ] Les boucles de `WeatherDataModel.cpp` : j'ai trouvé la cause
-- [ ] Les jours en français : j'ai trouvé la cause
-- [ ] **Réussi quand :** j'ai expliqué les deux causes avant de corriger
+- [x] Les boucles de `WeatherDataModel.cpp` : j'ai trouvé la cause
+- [x] Les jours en français : j'ai trouvé la cause
+- [x] **Réussi quand :** j'ai expliqué les deux causes avant de corriger
 
 ## Bloc 2 : l'accueil
 
 ### Étape 3 : un widget d'accueil statique
 
-- [ ] J'ai lu `Widget.h` et je sais dire à quoi sert chaque méthode
-- [ ] Mon widget compile
-- [ ] Il apparaît sur l'appareil
-- [ ] **Réussi quand :** 5 textes s'affichent, un par écran
+- [x] J'ai lu `Widget.h` et je sais dire à quoi sert chaque méthode
+- [x] Mon widget compile
+- [x] Il apparaît sur l'appareil
+- [x] **Réussi quand :** 5 textes s'affichent, un par écran
 
 ### Étape 4 : la date et l'heure réelles
 
-- [ ] La date s'affiche
-- [ ] L'heure s'affiche
-- [ ] L'écran n'est redessiné que si quelque chose change
-- [ ] **Réussi quand :** l'heure change sans clignotement
+- [x] La date s'affiche
+- [x] L'heure s'affiche
+- [x] L'écran n'est redessiné que si quelque chose change
+- [x] **Réussi quand :** l'heure change sans clignotement
 
 ### Étape 5 : les états et le verrouillage sans Wi-Fi
 
-- [ ] L'état du Wi-Fi s'affiche
-- [ ] L'état du service des temps d'attente s'affiche
-- [ ] La mention « Powered by Queue-Times.com » est visible
-- [ ] **Réussi quand :** aucun bouton ne fait quitter l'accueil sans Wi-Fi
+- [x] L'état du Wi-Fi s'affiche
+- [x] L'état du service des temps d'attente s'affiche
+- [x] La mention « Powered by Queue-Times.com » est visible
+- [x] **Réussi quand :** aucun bouton ne fait quitter l'accueil sans Wi-Fi
 
 ### Étape 6 : les boutons et le maintien de 5 secondes
 
-- [ ] OK change d'écran, gauche et droite agissent dans l'écran
+- [x] OK change d'écran, gauche et droite agissent dans l'écran
 - [ ] Un maintien de 5 s est détecté
 - [ ] Relâcher avant la fin annule
 - [ ] **Réussi quand :** la progression s'affiche pendant l'appui

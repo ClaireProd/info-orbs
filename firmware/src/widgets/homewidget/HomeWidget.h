@@ -62,7 +62,6 @@ private:
     void displayNetwork(int displayIndex);
 
     void clearDisplay(int displayIndex);
-    void drawText(const String &text, int y, int size, uint32_t color);
     void drawRing(uint32_t color);
     void drawSpinner();
     void animateSpinners();

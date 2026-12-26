@@ -50,8 +50,8 @@ void ScreenManager::setFont(TTF_Font font) {
     // 0 is success
     FT_Error error = 1;
     switch (font) {
-    case ROBOTO_REGULAR:
-        error = m_render.loadFont(robotoRegular_start, robotoRegular_end - robotoRegular_start);
+    case ROBOTO_MEDIUM:
+        error = m_render.loadFont(robotoMedium_start, robotoMedium_end - robotoMedium_start);
         break;
     }
     if (error == 0) {

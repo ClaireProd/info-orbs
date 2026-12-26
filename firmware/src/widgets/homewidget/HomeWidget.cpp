@@ -344,14 +344,6 @@ void HomeWidget::clearDisplay(int displayIndex) {
     m_manager.fillScreen(m_backgroundColor);
 }
 
-// The last "false" turns off the font scaling (x1.37), so sizes are the same pixels as in the mockups
-void HomeWidget::drawText(const String &text, int y, int size, uint32_t color) {
-    if (text.isEmpty()) {
-        return;
-    }
-    m_manager.drawString(text, centre, y, size, Align::MiddleCenter, color, m_backgroundColor, false);
-}
-
 void HomeWidget::drawRing(uint32_t color) {
     m_manager.drawArc(centre, centre, ringOuterRadius, ringInnerRadius, 0, 360, color, m_backgroundColor);
 }
